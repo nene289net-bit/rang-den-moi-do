@@ -2,718 +2,502 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Răng Đen Môi Đỏ — Tờ Báo Nghệ Thuật &amp; Thẩm Mỹ Xưa</title>
-  <!-- Google Fonts: Cormorant Garamond, Great Vibes (Script), Newsreader, Be Vietnam Pro, Space Mono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+  <title>Răng Đen Môi Đỏ — Visual Art Zine (@nene.neth)</title>
+  <meta name="description" content="Răng Đen Môi Đỏ — Visual Art Zine về phong tục nhuộm răng đen của người Việt và các quốc gia lân cận, thực hiện bởi Nè Ne (@nene.neth)." />
+  <!-- Google Fonts (Full Vietnamese Subset: Cormorant Garamond & Be Vietnam Pro) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
-<body class="modal-open" data-lang="vi">
+<body class="modal-open view-2p" data-lang="vi">
 
   <!-- ========================================================================
-       1. POP-UP CHỌN NGÔN NGỮ (KHUNG TEM RĂNG CƯA Điệu Đà)
+       1. POP-UP CHỌN NGÔN NGỮ (PHỐI MÀU CAM ĐẤT — XANH LAM — GIẤY KEM)
        ======================================================================== -->
   <div id="lang-modal" class="lang-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
     <div class="lang-modal-card">
-      <div class="lang-modal-inner-stamp">
-        <div class="modal-sticker-row">
-          <img src="assets/crm-02.png" alt="Răng đen" />
-          <img src="assets/crm-03.png" alt="Răng trắng" />
-        </div>
-        <h1 id="modal-heading" class="modal-title">RĂNG ĐEN MÔI ĐỎ</h1>
-        <p class="modal-prompt">
-          Chọn hệ ngôn ngữ trước khi cười lộ răng nha 👄👇<br />
-          <em>Pick your language to start scrolling:</em>
-        </p>
-        <div class="modal-btn-group">
-          <button type="button" id="btn-choose-vi" class="lang-btn lang-btn-primary">
-            <span class="lang-btn-name">TIẾNG VIỆT</span>
-            <span class="lang-btn-caption">Hệ Tiếng Việt</span>
-          </button>
-          <button type="button" id="btn-choose-en" class="lang-btn">
-            <span class="lang-btn-name">ENGLISH</span>
-            <span class="lang-btn-caption">English Mode</span>
-          </button>
-        </div>
+      <div class="modal-meta-top">
+        <span>VISUAL ART ZINE</span>
+        <span>@NENE.NETH</span>
+      </div>
+
+      <div class="modal-sticker-row">
+        <img src="assets/crm-02.png" alt="Răng đen" />
+        <img src="assets/crm-03.png" alt="Răng trắng" />
+      </div>
+
+      <h1 id="modal-heading" class="modal-title">
+        RĂNG ĐEN <em>Môi Đỏ</em>
+      </h1>
+
+      <p class="modal-prompt">
+        Chọn ngôn ngữ trước khi mở cuốn Zine nha 📖<br />
+        <em>Choose your language to open the Visual Art Zine:</em>
+      </p>
+
+      <div class="modal-btn-group">
+        <button type="button" id="btn-choose-vi" class="lang-btn lang-btn-primary">
+          <span class="lang-btn-name">TIẾNG VIỆT</span>
+          <span class="lang-btn-caption">Bản Tiếng Việt</span>
+        </button>
+        <button type="button" id="btn-choose-en" class="lang-btn">
+          <span class="lang-btn-name">ENGLISH</span>
+          <span class="lang-btn-caption">English Edition</span>
+        </button>
+      </div>
+
+      <div class="modal-meta-bottom">
+        <span>26 PAGES • INTERACTIVE FLIPBOOK</span>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       KHÔNG GIAN BÁO NGHỆ THUẬT (AIRY EDITORIAL VITRINE)
+       2. KHUNG WEB BOOK FLIP (13 SPREADS = 26 TRANG)
        ======================================================================== -->
-  <main class="art-canvas">
+  <div class="app-shell">
 
-    <!-- Thanh tiêu đề mảnh đầu trang -->
-    <div class="top-whisper-bar">
-      <span>
-        <span class="lang-vi">CHUYÊN SAN THỊ GIÁC &amp; THẨM MỸ DÂN GIAN</span>
-        <span class="lang-en">FOLK AESTHETICS &amp; VISUAL ART ZINE</span>
-      </span>
-      <span>@NENE.NETH</span>
-      <button type="button" id="btn-switch-lang" class="lang-pill-switch">
-        <span class="lang-vi">VI ⇄ EN</span>
-        <span class="lang-en">EN ⇄ VI</span>
-      </button>
-    </div>
-
-    <!-- ==================== HERO VITRINE (HÌNH 1: TEM RĂNG CƯA + NỀN ẨN KÝ HỌA HOA) ==================== -->
-    <header class="hero-vitrine">
-      <!-- Tranh cô gái ôm hoa phóng to, giảm opacity làm nền ẩn hòa quyện vào giấy -->
-      <img src="assets/illus-gia-tri-hoa-bg.png" alt="" class="hero-bg-watermark" aria-hidden="true" />
-      <img src="assets/illus-gia-tri-hoa-bg.png" alt="" class="hero-bg-watermark-left" aria-hidden="true" />
-
-      <div class="hero-meta-row">
-        <span>
-          <span class="lang-vi">Hạt huyền &amp; Trầu cay</span>
-          <span class="lang-en">Jet-black &amp; Betel leaf</span>
-        </span>
-        <span>1900s — 2026</span>
+    <!-- Thanh điều hướng trên cùng -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title lang-vi">RĂNG ĐEN MÔI ĐỎ</span>
+        <span class="brand-title lang-en">BLACK TEETH, RED LIPS</span>
+        <span class="brand-tag">VISUAL ART ZINE</span>
       </div>
 
-      <h1 class="hero-giant-title">
-        <span class="lang-vi">RĂNG ĐEN <span class="script-accent">Môi Đỏ</span></span>
-        <span class="lang-en">BLACK TEETH <span class="script-accent">Crimson</span></span>
-      </h1>
-
-      <!-- Khung tem cổ điển -->
-      <div class="hero-stamp-wrap">
-        <div class="hero-stamp-inner">
-          <img loading="lazy" decoding="async" src="assets/artwork-closeup.png" alt="Răng Đen Môi Đỏ Artwork" />
-        </div>
+      <div class="topbar-actions">
+        <span id="spread-chapter" class="topbar-chapter">BÌA</span>
+        <button type="button" id="view-toggle-btn" class="ctrl-chip" title="Chuyển chế độ 2 trang / 1 trang">
+          <span class="view-label-2p lang-vi">1 TRANG</span>
+          <span class="view-label-2p lang-en">1 PAGE</span>
+          <span class="view-label-1p lang-vi">2 TRANG</span>
+          <span class="view-label-1p lang-en">2 PAGES</span>
+        </button>
+        <button type="button" id="lang-toggle-btn" class="ctrl-chip ctrl-chip-accent" aria-label="Switch language">
+          VI ⇄ EN
+        </button>
       </div>
-
-      <p class="hero-verse-whisper">
-        <span class="lang-vi">“Năm quan mua lấy miệng cười — Mười quan chẳng tiếc, tiếc người răng đen”</span>
-        <span class="lang-en">“Five coins to buy a smiling mouth — Ten coins spared without regret for blackened teeth”</span>
-      </p>
     </header>
 
-    <svg class="red-thread-divider" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,30 C220,-10 380,70 600,25 C780,-10 880,55 1000,20" />
-    </svg>
+    <!-- Sân khấu cuốn sách lật 3D -->
+    <main class="stage-wrap">
+      <div class="book-ambient">
+        <div id="book-frame" class="book-frame">
 
-    <!-- ==================== PHẦN 01: VISUAL ĐỈNH CHÓP THỜI XƯA ==================== -->
-    <section class="sec-story-collage">
-      <div class="story-copy">
-        <span class="index-num">(01)</span>
-        <h2 class="editorial-heading">
-          <span class="lang-vi"><span class="cursive-cap">C</span>hưa có son lì hay kẻ mày, các cụ ngày xưa <em>“slay”</em> bằng gì?</span>
-          <span class="lang-en"><span class="cursive-cap">B</span>efore matte lipstick, how did our ancestors <em>slay</em>?</span>
-        </h2>
+          <!-- Nút click nhanh mép trái / phải -->
+          <button type="button" id="hit-prev" class="edge-hit edge-hit-left" aria-label="Trang trước"></button>
+          <button type="button" id="hit-next" class="edge-hit edge-hit-right" aria-label="Trang sau"></button>
 
-        <!-- Mở đầu bằng đầy đủ 2 câu ca dao tục ngữ -->
-        <blockquote class="opening-cadao-box">
-          <div class="lang-vi">
-            <div class="cadao-stanza">
-              “Năm quan mua lấy miệng cười,<br />
-              Mười quan chẳng tiếc, tiếc người răng đen.”
-            </div>
-            <div class="cadao-stanza">
-              “Nhớ hàng tre thẳng đọt măng,<br />
-              Nhớ cô con gái hàm răng đen huyền.”
-            </div>
-            <cite>— Ca dao Việt Nam</cite>
-          </div>
-          <div class="lang-en">
-            <div class="cadao-stanza">
-              “Five coins to buy a smiling mouth,<br />
-              Ten coins spared without regret for blackened teeth.”
-            </div>
-            <div class="cadao-stanza">
-              “Remembering straight bamboo rows and tender shoots,<br />
-              Remembering the girl with teeth of deepest jet-black.”
-            </div>
-            <cite>— Traditional Vietnamese Folk Verse</cite>
-          </div>
-        </blockquote>
+          <!-- Bóng gáy sách ở chính giữa -->
+          <div class="book-spine-shadow" aria-hidden="true"></div>
 
-        <p class="lang-vi">
-          Thời chưa có son kem lì hay filter bóp mặt, “bộ nhận diện” đỉnh nhất của các bà, các mẹ chính là: <strong>tóc vấn gọn, môi đỏ trầu cay và một hàm răng đen bóng như gương</strong>. Đừng tưởng tự nhiên mà có — ngày xưa, răng càng đen nhánh như hạt na thì độ “chanh sả”, đoan trang và sức hút càng tăng gấp bội!
-        </p>
-        <p class="lang-en">
-          Long before matte lip tints or beauty filters, the ultimate “it-girl” starter pack for Vietnamese women was <strong>neatly coiled hair, betel-red lips, and mirror-glossy black teeth</strong>. The darker and shinier the teeth—like custard-apple seeds—the higher the elegance and charm.
-        </p>
+          <!-- Gợi ý lật góc trang bên phải -->
+          <div id="corner-hint" class="corner-curl-hint" aria-hidden="true"></div>
 
-        <!-- Đoạn bình về quan niệm răng đen ngày xưa -->
-        <p class="lang-vi">
-          Trong mắt người xưa, hàm răng đen không đơn thuần là chuyện làm dáng bên ngoài, mà còn là thước đo của <strong>sự nết na, kín đáo và tấm lòng thủy chung son sắt</strong>. Người ta tin rằng chỉ những ai đủ kiên nhẫn, chịu thương chịu khó vượt qua cả tháng trời kiêng khem nhuộm răng thì mới biết trân quý nếp nhà. Nhìn một nụ cười răng đen huyền bên cơi trầu cay và tiếng dao têm trầu <em>“tách tách”</em> đầu ngõ là thấy cả cái tình đằm thắm, dịu dàng của hồn quê Việt.
-        </p>
-        <p class="lang-en">
-          In our ancestors’ eyes, blackened teeth were far more than cosmetic flair—they were the measure of <strong>modesty, patience, and unwavering marital devotion</strong>. People believed that only someone patient enough to endure a month of rigorous dyeing truly cherished family traditions. A jet-black smile beside a spicy betel tray and the crisp <em>“click-click”</em> of the paring knife embodied the warm, soulful grace of the Vietnamese countryside.
-        </p>
+          <!-- Lớp chứa các trang Zine -->
+          <div id="book-stage" class="book-stage">
 
-        <blockquote class="poetic-pullquote">
-          <span class="lang-vi">“Người Đàng Ngoài không tin rằng con người ta có hàm răng đẹp cho đến khi hàm răng được nhuộm đen như hạt huyền.”</span>
-          <span class="lang-en">“The people of Tonkin do not believe anyone has beautiful teeth until they are dyed as black as jet.”</span>
-          <span>— Daniel Tavernier (1639–1645)</span>
-        </blockquote>
+            <!-- ============================================================
+                 SPREAD 01 (Trang 01–02): BÌA + VISUAL ART ZINE
+                 ============================================================ -->
+            <section class="zine-spread is-current" data-spread="0" data-vi="BÌA • VISUAL ART ZINE" data-en="COVER • VISUAL ART ZINE">
+              <img class="spread-img" src="assets/zine-01.jpg" alt="Trang bìa Răng Đen Môi Đỏ" decoding="async" />
 
-        <p class="lang-vi">
-          Không chỉ phái nữ, đến năm 1938 vẫn có tới <strong>80% người dân Bắc Bộ</strong> (cả nam lẫn nữ) nhuộm răng đen như một nghi thức trưởng thành từ tuổi 13–15 <em>(theo học giả Pháp Pierre Huard)</em>.
-        </p>
-        <p class="lang-en">
-          Not just women—as late as 1938, up to <strong>80% of Northern Vietnamese locals</strong> (men and women alike) dyed their teeth black as a coming-of-age rite at 13–15 <em>(French scholar Pierre Huard)</em>.
-        </p>
+              <!-- Nhãn Visual Art Zine thêm tinh tế trên trang đầu (cả VI & EN) -->
+              <div class="cover-zine-header" aria-label="Visual Art Zine">
+                <span class="cover-zine-pill">VISUAL ART ZINE</span>
+                <span class="cover-zine-sub lang-vi">RĂNG ĐEN MÔI ĐỎ • @NENE.NETH</span>
+                <span class="cover-zine-sub lang-en">BLACK TEETH, RED LIPS • @NENE.NETH</span>
+              </div>
+
+              <!-- Lớp dịch Tiếng Anh cho Spread 01 -->
+              <div class="en-layer">
+                <div class="en-box s01-stanza1">
+                  <p>“Five coins to buy<br />a radiant smile,<br />Ten coins unspared—<br />for one with<br />blackened teeth.”</p>
+                </div>
+                <div class="en-box s01-stanza2">
+                  <p>“I miss the bamboo<br />shoots standing tall,<br />I miss the maiden<br />with teeth<br />jet-black.”</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 02 (Trang 03–04): 01 THẨM MỸ DÂN GIAN
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="1" data-vi="01 • THẨM MỸ DÂN GIAN" data-en="01 • FOLK AESTHETICS">
+              <img class="spread-img" src="assets/zine-02.jpg" alt="01 Thẩm mỹ dân gian" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s02-rhl"><span class="rh-num">01</span> FOLK AESTHETICS</div>
+                <div class="en-rh en-rh-right s02-rhr">FOLK AESTHETICS <span class="rh-num">01</span></div>
+                <div class="en-box s02-cap">Old-world beauty ideal • Custard-apple &amp; jet-black sheen</div>
+                <div class="en-box s02-title">Before matte lipsticks or brow pencils, how did our ancestors “slay”?</div>
+                <div class="en-box s02-body">
+                  <p>Long before matte lip creams or face filters, the ultimate “signature look” of Vietnamese grandmothers and mothers was <strong>neatly wrapped hair, betel-red lips, and a mirror-gloss set of jet-black teeth.</strong> Never think it came naturally—back then, the darker and glossier the teeth like custard-apple seeds, the higher one’s elegance, grace, and allure!</p>
+                  <p>In the eyes of the past, blackened teeth were never mere vanity—they were a <strong>measure of virtue, modesty, and steadfast devotion.</strong> Only those patient enough to endure a full month of strict dyeing truly honored tradition. A jet-black smile beside a betel tray and the gentle “click-clack” of betel cutters held all the tender soul of old Vietnam.</p>
+                </div>
+                <div class="en-box s02-quote">
+                  <p class="s02-qtext">“The people of Tonkin do not believe anyone possesses beautiful teeth until they are dyed as black as jet.”</p>
+                  <p class="s02-qauthor">– Daniel Tavernier (1639–1645)</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 03 (Trang 05–06): 02 TƯ LIỆU BẮC BỘ 1900–1938
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="2" data-vi="02 • TƯ LIỆU BẮC BỘ" data-en="02 • TONKIN ARCHIVES">
+              <img class="spread-img" src="assets/zine-03.jpg" alt="02 Tư liệu Bắc Bộ 1900-1938" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s03-rhl"><span class="rh-num">02</span> TONKIN ARCHIVES • 1900–1938</div>
+                <div class="en-rh en-rh-right s03-rhr">TONKIN ARCHIVES • 1900–1938 <span class="rh-num">02</span></div>
+                <div class="en-box s03-stat">
+                  <div class="s03-stat-top">BY 1938,</div>
+                  <div class="s03-stat-num">80%</div>
+                  <div class="s03-stat-txt">OF TONKIN’S PEOPLE — BOTH MEN &amp; WOMEN — DYED THEIR TEETH BLACK AS A COMING-OF-AGE RITE FROM AGE 13–15.</div>
+                </div>
+                <div class="en-box s03-busy">
+                  <div class="s03-cap-head">TONKIN 1921 – Photo by Léon Busy</div>
+                  <div class="s03-cap-body">Tonkin, Indochina — A young woman and a little girl chewing betel while seated on a bamboo bench.</div>
+                </div>
+                <div class="en-box s03-aavh1">
+                  <div class="s03-cap-head">AAVH Archives</div>
+                  <div class="s03-cap-body">The grace of wrapped hair, jet-black teeth, and spicy betel.</div>
+                </div>
+                <div class="en-box s03-aavh2">
+                  <div class="s03-cap-head">AAVH Archives</div>
+                  <div class="s03-cap-body">Old Tonkin scholar.<br />Not just women: both male scholars and young ladies dyed their teeth in the early 20th century.</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 04 (Trang 07–08): 03 BẢN SẮC
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="3" data-vi="03 • BẢN SẮC" data-en="03 • IDENTITY">
+              <img class="spread-img" src="assets/zine-04.jpg" alt="03 Bản sắc - Hịch xuất quân" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s04-rhl"><span class="rh-num">03</span> IDENTITY</div>
+                <div class="en-rh en-rh-right s04-rhr">IDENTITY <span class="rh-num">03</span></div>
+                <div class="en-box s04-poem">
+                  “Fight to keep our hair long,<br />
+                  Fight to keep our teeth black,<br />
+                  Fight so not a single chariot wheel returns,<br />
+                  Fight so not a shred of armor remains,<br />
+                  Fight so history knows the Southern land has its own sovereign heroes.”
+                </div>
+                <div class="en-box s04-banknote">
+                  Portrait of Emperor Quang Trung on the 200-dong banknote in South Vietnam before 1975
+                </div>
+                <div class="en-box s04-title">The Heroic “Proclamation to the Troops”</div>
+                <div class="en-box s04-essay">
+                  <p>In late 1788, seizing upon King Lê Chiêu Thống’s plea for aid, Emperor Qianlong dispatched Sun Shiyi with 290,000 Qing troops to invade Vietnam.</p>
+                  <p>To declare righteousness and his duty to the people, on December 22, 1788, Nguyễn Huệ raised an altar south of Ngự Bình Mountain (Huế), ascended the throne as Emperor Quang Trung, and proclaimed his “Hịch xuất quân” (Proclamation to the Troops).</p>
+                  <p>At its heart stood two defining vows: “Fight to keep our hair long” and “Fight to keep our teeth black.” Unlike the Qing invaders who wore braided queues, our ancestors kept long knotted hair and blackened teeth—fighting to preserve our heritage so we remain ourselves, never assimilated.</p>
+                </div>
+                <div class="en-box s04-credit">Nguyễn Minh Hải – Tuổi Trẻ Newspaper</div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 05 (Trang 09–10): 04 QUÁ TRÌNH
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="4" data-vi="04 • QUÁ TRÌNH" data-en="04 • THE PROCESS">
+              <img class="spread-img" src="assets/zine-05.jpg" alt="04 Quá trình nhuộm răng đen" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s05-rhl"><span class="rh-num">04</span> THE PROCESS</div>
+                <div class="en-rh en-rh-right s05-rhr">THE PROCESS <span class="rh-num">04</span></div>
+                <div class="en-box s05-lbl1">Dried areca husks</div>
+                <div class="en-box s05-lbl2">Betel tray</div>
+                <div class="en-box s05-panel">
+                  <div class="s05-title">How to achieve<br />Jet-Black Teeth?</div>
+                  <div class="s05-step">
+                    <div class="s05-sh">01. Etching &amp; Red Dyeing (First 15 days)</div>
+                    <div class="s05-sb">Scrub teeth with dried areca husks and rinse with lime and vinegar to thin the enamel; apply red shellac resin for 10 nights.</div>
+                  </div>
+                  <div class="s05-step">
+                    <div class="s05-sh">02. Blackening &amp; Glazing (Last 10 days)</div>
+                    <div class="s05-sb">Coat with black alum mixed with iron minerals for deep ebony hue; polish with burnt coconut-shell resin for a mirror gloss.</div>
+                  </div>
+                  <div class="s05-step">
+                    <div class="s05-sh">03. 30 Days of “Swallowing Whole”</div>
+                    <div class="s05-sb">Lips swollen, teeth aching. Avoid chewing, hot dishes, and grease—only swallow soft rice in cool broth for an entire month.</div>
+                  </div>
+                  <div class="s05-step">
+                    <div class="s05-sh">04. A Protective “Lacquer” Coat</div>
+                    <div class="s05-sb">Tannins and iron ions crystallize to seal enamel against decay, complemented by antiseptic betel chewing.</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 06 (Trang 11–12): 05 HÀNG XÓM
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="5" data-vi="05 • HÀNG XÓM" data-en="05 • NEIGHBORS">
+              <img class="spread-img" src="assets/zine-06.jpg" alt="05 Hàng xóm - Đông Nam Á và Đông Dương" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s06-rhl"><span class="rh-num">05</span> NEIGHBORS</div>
+                <div class="en-rh en-rh-right s06-rhr">NEIGHBORS <span class="rh-num">05</span></div>
+                <div class="en-box s06-title">Teeth-Blackening Across<br />Southeast Asia &amp; Indochina</div>
+                <div class="en-box s06-mapcap">Coastal map of East &amp; Southeast Asia</div>
+                <div class="en-box s06-mapdesc">
+                  The teeth-blackening custom existed within a coastal triangle across East Asia. Its northern apex touched northern Japan; its eastern side spanned the Mariana and Solomon Islands; its southern base ran past Timor and Java; its western corner reached Sumatra, with Indochina forming the western edge.
+                </div>
+                <div class="en-box s06-right">
+                  <div class="s06-region">
+                    <div class="s06-rh">JAPAN • OHAGURO</div>
+                    <div class="s06-rb">Originating in the Heian era (8th–12th c.), initially <strong>only royal aristocrats and Samurai</strong> blackened teeth with Kanemizu iron water &amp; Fushi powder to show nobility and “unchanging” loyalty. By the Edo period, it marked married women and Geisha.</div>
+                  </div>
+                  <div class="s06-region">
+                    <div class="s06-rh">S. CHINA • LAOS • THAI • LU</div>
+                    <div class="s06-rb">Girls aged 13–15 dyed teeth with forest shellac or soot from burnt guava and bamboo as a <strong>coming-of-age rite for marriage</strong> and to ward off decay in humid jungles.</div>
+                  </div>
+                  <div class="s06-region">
+                    <div class="s06-rh">MALAYSIA • INDONESIA • PHILIPPINES</div>
+                    <div class="s06-rb">Ancient islanders believed only wild beasts or demons bared white teeth. Filing and dyeing teeth with burnt coconut resin, iron minerals, and betel was a <strong>sacred rite affirming civilized humanity and social standing.</strong></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 07 (Trang 13–14): 06 TỪ Ý TƯỞNG ĐẾN TÁC PHẨM
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="6" data-vi="06 • TỪ Ý TƯỞNG ĐẾN TÁC PHẨM" data-en="06 • FROM IDEA TO ARTWORK">
+              <img class="spread-img" src="assets/zine-07.jpg" alt="06 Từ ý tưởng đến tác phẩm - Sketches" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s07-rhl"><span class="rh-num">06</span> FROM IDEA TO ARTWORK</div>
+                <div class="en-rh en-rh-right s07-rhr">FROM IDEA TO ARTWORK <span class="rh-num">06</span></div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 08 (Trang 15–16): TÁC PHẨM CHÍNH
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="7" data-vi="TÁC PHẨM CHÍNH" data-en="MAIN ARTWORK">
+              <img class="spread-img" src="assets/zine-08.jpg" alt="Tác phẩm chính Răng Đen Môi Đỏ" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-box s08-bar">
+                  <div class="s08-title">Main Artwork</div>
+                  <div class="s08-desc">A visual encounter between an old-world scholar and a modern woman set against vintage patterned cement tiles.</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 09 (Trang 17–18): STICKER SET CHUYỆN RĂNG MIỆNG
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="8" data-vi="STICKER • CHUYỆN RĂNG MIỆNG" data-en="STICKER SET • ORAL TALES">
+              <img class="spread-img" src="assets/zine-09.jpg" alt="Sticker set Chuyện Răng Miệng" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-box s09-panel">
+                  <div class="s09-h">1 – WORD OF MOUTH</div>
+                  <p class="s09-p">Capturing whispered chatter—since the teeth-blackening custom and its folklore were passed down by word of mouth across generations.</p>
+                  <div class="s09-h">2 – SMILES ACROSS THREE ERAS</div>
+                  <p class="s09-p">Women of old blackened their teeth and wore long hair neatly wrapped.</p>
+                  <p class="s09-p">When Western trends arrived, women scraped their teeth white, wore bob cuts, and shaped slender brows.</p>
+                  <p class="s09-p">Today, with cosmetic dentistry, women freely choose braces to style their smiles however they like.</p>
+                  <p class="s09-p s09-last"><strong>3 –</strong> Playful, spontaneous doodles celebrating the quirky everyday world of teeth and smiles.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 10 (Trang 19–20): 07 SUY NGẪM — KHI ĐEN VÀ TRẮNG ĐỔI NGÔI
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="9" data-vi="07 • SUY NGẪM" data-en="07 • REFLECTION">
+              <img class="spread-img" src="assets/zine-10.jpg" alt="07 Suy ngẫm - Khi Đen và Trắng đổi ngôi" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s10-rhl"><span class="rh-num">07</span> REFLECTION</div>
+                <div class="en-box s10-panel">
+                  <div class="s10-title">When Black and White <span>trade places</span></div>
+                  <p class="s10-p">Today, few grandmothers with glossy jet-black teeth remain, and these cherished traditions are gently fading into memory. Younger generations no longer blacken their teeth, and few still chew betel—for as eras shift, ideals of beauty shift too.</p>
+                  <p class="s10-p">Once, only black teeth were deemed beautiful; today, we feel confident only when our teeth gleam white… Black and white have traded places, and beauty standards will forever turn in cycles. What are your thoughts on this?</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 11 (Trang 21–22): 08 QUẠT CẦM TAY
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="10" data-vi="08 • QUẠT CẦM TAY" data-en="08 • HANDFAN">
+              <img class="spread-img" src="assets/zine-11.jpg" alt="08 Quạt cầm tay" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s11-rhl"><span class="rh-num">08</span> HANDFAN</div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 12 (Trang 23–24): 09 SẢN PHẨM
+                 ============================================================ -->
+            <section class="zine-spread" data-spread="11" data-vi="09 • SẢN PHẨM" data-en="09 • MERCHANDISE">
+              <img class="spread-img" src="assets/zine-12.jpg" alt="09 Danh mục sản phẩm" loading="lazy" decoding="async" />
+              <div class="en-layer">
+                <div class="en-rh en-rh-left s12-rhl"><span class="rh-num">09</span> MERCHANDISE</div>
+                <div class="en-rh en-rh-right s12-rhr">MERCHANDISE <span class="rh-num">09</span></div>
+                <div class="en-box s12-catalog">
+                  <div class="s12-title">Product<br />Catalog</div>
+                  <div class="s12-list">
+                    <div>| A | Glossy silk handfan.</div>
+                    <div>| B | Velvet drawstring fan pouch.</div>
+                    <div>| C | Double-sided card / project QR.</div>
+                    <div>| D | “Oral Tales” sticker sheet.</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SPREAD 13 (Trang 25–26): 10 KẾT NỐI • LỜI NHẮN • FOLLOW • LƯU Ý
+                 ============================================================ -->
+            <section class="zine-spread spread-final" data-spread="12" data-vi="10 • KẾT NỐI &amp; LỜI NHẮN" data-en="10 • CONNECT &amp; NOTE">
+              <img class="spread-img" src="assets/zine-13.jpg" alt="Trang cuối Kết nối cùng Nè Ne" loading="lazy" decoding="async" />
+
+              <!-- Header chạy đồng bộ với trang 01–09 -->
+              <div class="final-rh final-rh-left">
+                <span class="rh-num">10</span>
+                <span class="lang-vi">KẾT NỐI</span>
+                <span class="lang-en">CONNECT</span>
+              </div>
+              <div class="final-rh final-rh-right">
+                <span class="lang-vi">LỜI NHẮN &amp; LƯU Ý</span>
+                <span class="lang-en">NOTE &amp; CREDITS</span>
+                <span class="rh-num">10</span>
+              </div>
+
+              <!-- Bố cục 2 trang trên nền giấy xanh lam 13.png -->
+              <div class="final-grid">
+
+                <!-- TRANG TRÁI: Lời nhắn + Boxchat gửi mail về nene289.net@gmail.com -->
+                <div class="final-col final-col-left">
+                  <h2 class="final-heading lang-vi">Cảm ơn bạn đã lật đến trang cuối</h2>
+                  <h2 class="final-heading lang-en">Thank you for reading to the last page</h2>
+
+                  <p class="final-prompt lang-vi">
+                    Bạn thấy thế nào về dự án này của Nè Ne? Cho mình thêm cảm nghĩ và feedback nha:
+                  </p>
+                  <p class="final-prompt lang-en">
+                    What do you think about Nè Ne’s project? Leave your thoughts and feedback below:
+                  </p>
+
+                  <form id="feedback-form" class="final-form no-flip" novalidate>
+                    <input
+                      type="text"
+                      id="feedback-sender"
+                      name="sender"
+                      class="final-input no-flip"
+                      maxlength="80"
+                      placeholder="Tên hoặc @instagram của bạn (không bắt buộc)"
+                      data-ph-vi="Tên hoặc @instagram của bạn (không bắt buộc)"
+                      data-ph-en="Your name or @instagram (optional)"
+                    />
+                    <textarea
+                      id="feedback-input"
+                      name="message"
+                      class="final-textarea no-flip"
+                      rows="4"
+                      required
+                      placeholder="Nhắn gì đó cho Nè Ne ở đây nha..."
+                      data-ph-vi="Nhắn gì đó cho Nè Ne ở đây nha..."
+                      data-ph-en="Write a little note for Nè Ne here..."
+                    ></textarea>
+                    <div class="final-form-row">
+                      <button type="submit" id="feedback-submit" class="final-submit-btn no-flip">
+                        <span class="lang-vi">GỬI CẢM NGHĨ →</span>
+                        <span class="lang-en">SEND FEEDBACK →</span>
+                      </button>
+                      <span class="final-mail-hint">→ nene289.net@gmail.com</span>
+                    </div>
+                    <div id="feedback-status" class="final-status" aria-live="polite"></div>
+                  </form>
+                </div>
+
+                <!-- TRANG PHẢI: Nút Follow Instagram + Dòng lưu ý tư liệu mượt mà -->
+                <div class="final-col final-col-right">
+                  <div class="final-follow-block">
+                    <div class="final-kicker">
+                      <span class="lang-vi">THEO DÕI NÈ NE</span>
+                      <span class="lang-en">FOLLOW NÈ NE</span>
+                    </div>
+                    <p class="final-follow-text lang-vi">
+                      Nếu bạn thấy hứng thú với dự án nhỏ này của Nè Ne và cũng mong chờ xem những dự án sắp tới: follow Nè Ne nha!
+                    </p>
+                    <p class="final-follow-text lang-en">
+                      If you enjoyed this little project and look forward to upcoming works, come follow Nè Ne!
+                    </p>
+                    <a
+                      href="https://www.instagram.com/nene.neth/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="final-ig-btn no-flip"
+                    >
+                      <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                      <span class="lang-vi">FOLLOW @NENE.NETH TRÊN INSTAGRAM ↗</span>
+                      <span class="lang-en">FOLLOW @NENE.NETH ON INSTAGRAM ↗</span>
+                    </a>
+                  </div>
+
+                  <div class="final-divider" aria-hidden="true"></div>
+
+                  <div class="final-disclaimer-block">
+                    <div class="final-kicker">
+                      <span class="lang-vi">LƯU Ý TƯ LIỆU</span>
+                      <span class="lang-en">EDITORIAL NOTE</span>
+                    </div>
+                    <p class="final-disclaimer lang-vi">
+                      Nội dung trong cuốn zine được tổng hợp từ nhiều nguồn tư liệu khác nhau nên khó tránh khỏi những thiếu sót nhất định. Ấn phẩm được thực hiện với mục đích chính là phác họa và giới thiệu sơ bộ về phong tục nhuộm răng đen của người Việt cùng một số quốc gia lân cận, mang tính chất tham khảo nghệ thuật và không thể thay thế các nguồn thông tin chính thống.
+                    </p>
+                    <p class="final-disclaimer lang-en">
+                      The information in this zine is compiled from various reference sources and may contain unintentional inaccuracies. Created primarily as an introductory visual overview of the traditional teeth-blackening custom in Vietnam and neighboring regions, this publication serves artistic exploration and cannot replace authoritative historical sources.
+                    </p>
+                  </div>
+
+                  <div class="final-colophon">
+                    <span>VISUAL ART ZINE • © 2026 @NENE.NETH</span>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+          </div><!-- /#book-stage -->
+
+          <!-- Lớp hiệu ứng lật trang 3D động -->
+          <div id="flip-layer" class="flip-layer" aria-hidden="true"></div>
+
+        </div><!-- /#book-frame -->
+      </div>
+    </main>
+
+    <!-- Thanh điều hướng lật trang dưới cùng -->
+    <footer class="bottombar">
+      <button type="button" id="btn-prev" class="nav-btn" disabled>
+        <span class="nav-arrow">←</span>
+        <span class="lang-vi">LẬT TRƯỚC</span>
+        <span class="lang-en">PREV PAGE</span>
+      </button>
+
+      <div class="progress-wrap">
+        <div id="page-counter" class="page-counter">01–02 / 26</div>
+        <div id="page-dots" class="page-dots" role="tablist" aria-label="Chọn trang"></div>
       </div>
 
-      <!-- Cụm ảnh collage dán băng keo giấy -->
-      <div class="staggered-cluster">
-        <div class="cluster-col-left">
-          <div class="organic-photo tape-top-left tilt-left">
-            <img loading="lazy" decoding="async" src="assets/hist-tonkin-bench.jpg" alt="Thiếu nữ Bắc Bộ nhuộm răng" />
-            <p class="photo-note">
-              <span class="lang-vi"><strong>Tonkin A35972:</strong> Hai cô gái Bắc Bộ ngồi chõng tre ngậm thuốc nhuộm răng.</span>
-              <span class="lang-en"><strong>Tonkin A35972:</strong> Northern Vietnamese women on a bamboo bench applying tooth dye.</span>
-            </p>
-          </div>
-
-          <div class="organic-photo tilt-right">
-            <img loading="lazy" decoding="async" src="assets/hist-elder-man.jpg" alt="Cụ ông nhuộm răng đen" />
-            <p class="photo-note">
-              <span class="lang-vi"><strong>Không riêng phái nữ:</strong> Các cụ ông nho sĩ xưa cũng nhuộm răng đen nhánh.</span>
-              <span class="lang-en"><strong>Men Included:</strong> Vietnamese scholars also wore jet-black teeth.</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="cluster-col-right">
-          <div class="organic-photo tape-top-right tilt-right">
-            <img loading="lazy" decoding="async" src="assets/hist-smile-woman.jpg" alt="Nụ cười răng đen hạt na" />
-            <p class="photo-note">
-              <span class="lang-vi"><strong>Visual chuẩn mực:</strong> Răng đen bóng như hạt na, hạt huyền.</span>
-              <span class="lang-en"><strong>The Ideal Smile:</strong> Teeth glossy as custard-apple seeds.</span>
-            </p>
-          </div>
-
-          <div class="organic-photo tilt-left">
-            <img loading="lazy" decoding="async" src="assets/hist-tonkin-postcard.jpg" alt="Bưu thiếp phụ nữ Bắc Bộ xưa" />
-            <p class="photo-note">
-              <span class="lang-vi"><strong>Postcard Đông Dương:</strong> Vẻ đài các của phụ nữ Bắc Bộ đầu thế kỷ XX.</span>
-              <span class="lang-en"><strong>Indochina Postcard:</strong> Noble grace of an early 20th-century Northern lady.</span>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <svg class="red-thread-divider" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,15 C300,65 450,-15 720,35 C850,55 920,10 1000,30" />
-    </svg>
-
-    <!-- ==================== PHẦN 02: NGƯỜI XƯA KỂ RẰNG (HÌNH 3: PHÓNG TO STICKER TRUYỀN MIỆNG) ==================== -->
-    <section class="sec-elders-tale">
-      <div class="elders-sticker-hero">
-        <img loading="lazy" decoding="async" src="assets/crm-01.png" alt="Chuyện người xưa truyền miệng" />
-        <span class="elders-sticker-caption">
-          <span class="lang-vi">Minh họa: Chuyện rỉ tai đầu làng (@nene.neth)</span>
-          <span class="lang-en">Illustration: Village whispers (@nene.neth)</span>
-        </span>
-      </div>
-
-      <div class="elders-text-col">
-        <span class="index-num">(02)</span>
-        <h2 class="editorial-heading">
-          <span class="lang-vi"><span class="cursive-cap">N</span>gười xưa kể rằng: Giữ màu răng đen cũng là <em>giữ bản sắc, giữ nước</em></span>
-          <span class="lang-en"><span class="cursive-cap">E</span>lders used to tell: Keeping black teeth meant <em>defending our identity &amp; homeland</em></span>
-        </h2>
-
-        <p class="lang-vi">
-          Người xưa kể rằng, ngoài chuyện làm duyên và bảo vệ men răng, màu răng đen nhánh còn được truyền tai nhau như một “dấu nhận diện” riêng để người Nam khẳng định bản sắc, quyết không bị đồng hóa với phương Bắc qua bao cuộc chiến giữ nước. Chẳng thế mà năm 1789, vua <strong>Quang Trung</strong> từng khích lệ ba quân bằng lời hịch đi vào sử sách:
-        </p>
-        <p class="lang-en">
-          Elders used to tell that beyond charm and enamel care, jet-black teeth served as a proud mark of cultural sovereignty—refusing assimilation by the North through centuries of defending the homeland. In 1789, Emperor <strong>Quang Trung</strong> famously rallied his troops:
-        </p>
-
-        <div class="quang-trung-calligraphy">
-          <span class="lang-vi">“Đánh cho để dài tóc, đánh cho để răng đen...”</span>
-          <span class="lang-en">“Fight so we may keep our hair long, fight so we may keep our teeth black...”</span>
-          <small>
-            <span class="lang-vi">— Giữ lấy màu răng cũng là giữ trọn bản sắc và chủ quyền dân tộc (Trích nghiên cứu P.H. Linh, ĐHQGHN)</span>
-            <span class="lang-en">— Protecting our traditional smile meant defending national sovereignty (Cited in P.H. Linh, VNU Hanoi)</span>
-          </small>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PHẦN 03A: DÂY PHƠI KẸP GỖ VINTAGE (HÌNH 8) ==================== -->
-    <section class="sec-clothesline">
-      <div class="clothesline-header">
-        <span class="index-num">(03)</span>
-        <h2 class="editorial-heading">
-          <span class="lang-vi"><span class="cursive-cap">L</span>àm sao để có hàm răng<br /><em>Đen Huyền?</em></span>
-          <span class="lang-en"><span class="cursive-cap">H</span>ow did they craft<br /><em>Jet-Black Teeth?</em></span>
-        </h2>
-      </div>
-
-      <!-- Dây phơi tầng 1 (2 món treo kẹp gỗ vừa khít màn hình điện thoại) -->
-      <div class="clothesline-row">
-        <svg class="clothesline-cord-svg" viewBox="0 0 500 55" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,6 Q250,48 500,4" />
-        </svg>
-
-        <div class="clothesline-items-grid">
-          <!-- Item 1: Ảnh treo kẹp gỗ -->
-          <div class="hanging-card peg-tilt-left">
-            <div class="wooden-peg"></div>
-            <div class="hanging-photo-frame tilt-photo-left">
-              <img loading="lazy" decoding="async" src="assets/real-phoi-cau.jpg" alt="Cau khô và vỏ cau" />
-              <span>
-                <span class="lang-vi">Vỏ cau khô &amp; thảo mộc</span>
-                <span class="lang-en">Dried areca &amp; herbs</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Item 2: Thẻ giấy Bước 1 & 2 -->
-          <div class="hanging-card peg-tilt-right">
-            <div class="wooden-peg"></div>
-            <div class="parchment-note">
-              <span class="note-step-tag">Bước 01 &amp; 02 • 15 Ngày</span>
-              <h4>
-                <span class="lang-vi">Mở men &amp; Nhuộm đỏ</span>
-                <span class="lang-en">Etching &amp; Red Base</span>
-              </h4>
-              <p class="lang-vi">Chà răng bằng vỏ cau khô, ngậm chanh giấm cho mở men; đắp <strong>nhựa cánh kiến đỏ</strong> suốt 10 đêm.</p>
-              <p class="lang-en">Scrubbing with areca husk and lemon-vinegar, then binding <strong>sticklac resin</strong> for 10 nights.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dây phơi tầng 2 (2 thẻ giấy treo kẹp gỗ) -->
-      <div class="clothesline-row">
-        <svg class="clothesline-cord-svg" viewBox="0 0 500 55" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,8 Q250,50 500,6" />
-        </svg>
-
-        <div class="clothesline-items-grid">
-          <!-- Item 3: Thẻ giấy Bước 3 & 4 -->
-          <div class="hanging-card peg-tilt-left">
-            <div class="wooden-peg"></div>
-            <div class="parchment-note">
-              <span class="note-step-tag">Bước 03 &amp; 04 • 10 Ngày</span>
-              <h4>
-                <span class="lang-vi">Lên màu đen &amp; Phủ bóng</span>
-                <span class="lang-en">Black Dye &amp; Polish</span>
-              </h4>
-              <p class="lang-vi">Phết <strong>lá phèn đen</strong> trộn khoáng sắt lấy sắc huyền; quết <strong>nhựa gáo dừa đốt</strong> tạo độ bóng gương.</p>
-              <p class="lang-en">Applying <strong>black alum leaves</strong> and iron sulfate; sealing with burnt coconut tar for mirror gloss.</p>
-            </div>
-          </div>
-
-          <!-- Item 4: Thẻ giấy Beauty is Pain -->
-          <div class="hanging-card peg-tilt-right">
-            <div class="wooden-peg"></div>
-            <div class="parchment-note">
-              <span class="note-step-tag">Beauty is Pain</span>
-              <h4>
-                <span class="lang-vi">30 Ngày “Nuốt Chửng”</span>
-                <span class="lang-en">30 Days No Chewing</span>
-              </h4>
-              <p class="lang-vi">Môi sưng vều, răng ê buốt. Kiêng nhai, kiêng đồ nóng, chỉ nuốt chửng cơm chan nước nguội cả tháng!</p>
-              <p class="lang-en">Swollen lips and aching teeth—swallowing cold rice with water without chewing for a month!</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dây phơi tầng 3 (Thẻ giấy + Ảnh cơi trầu nghiêng) -->
-      <div class="clothesline-row">
-        <svg class="clothesline-cord-svg" viewBox="0 0 500 55" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,5 Q250,48 500,8" />
-        </svg>
-
-        <div class="clothesline-items-grid">
-          <!-- Item 5: Thẻ giấy Bảo vệ men răng -->
-          <div class="hanging-card peg-tilt-left">
-            <div class="wooden-peg"></div>
-            <div class="parchment-note">
-              <span class="note-step-tag">Khoa học dân gian</span>
-              <h4>
-                <span class="lang-vi">Lớp “Sơn Mài” Giữ Răng</span>
-                <span class="lang-en">Natural Cavity Shield</span>
-              </h4>
-              <p class="lang-vi">Chất <em>tannin</em> và <em>ion sắt</em> kết tinh bọc kín men răng chống sâu, kết hợp nhai trầu cau sát trùng.</p>
-              <p class="lang-en"><em>Tannins</em> and <em>iron ions</em> sealed enamel against decay, maintained by antiseptic betel chewing.</p>
-            </div>
-          </div>
-
-          <!-- Item 6: Ảnh treo kẹp gỗ nghiêng -->
-          <div class="hanging-card peg-tilt-right">
-            <div class="wooden-peg"></div>
-            <div class="hanging-photo-frame tilt-photo-right">
-              <img loading="lazy" decoding="async" src="assets/hist-betel-kit.jpg" alt="Bộ dụng cụ ăn trầu cổ" />
-              <span>
-                <span class="lang-vi">Cơi trầu &amp; ống vôi cổ</span>
-                <span class="lang-en">Vintage betel &amp; lime kit</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== PHẦN 03B: NGUỒN GỐC & MỤC ĐÍCH Ở CÁC QUỐC GIA LÂN CẬN ==================== -->
-      <div class="asia-origins-section">
-        <div class="asia-origins-intro">
-          <h3 class="editorial-heading" style="font-size: clamp(1.55rem, 3vw, 2.15rem);">
-            <span class="lang-vi">Nguồn gốc &amp; Mục đích nhuộm răng ở <em>các quốc gia lân cận</em></span>
-            <span class="lang-en">Origins &amp; Social Purpose in <em>Neighboring Countries</em></span>
-          </h3>
-        </div>
-
-        <div class="asia-gallery-spread">
-          <!-- Nhật Bản -->
-          <div class="asia-floating-item">
-            <span class="index-num">NHẬT BẢN • TỤC OHAGURO (お歯黒)</span>
-            <div class="organic-photo tape-top-left tilt-left">
-              <img loading="lazy" decoding="async" src="assets/real-ohaguro-1.jpg" alt="Phụ nữ Nhật Bản nhuộm răng Ohaguro" />
-            </div>
-            <span class="asia-purpose-tag">
-              <span class="lang-vi">Mục đích: Biểu tượng Quý tộc &amp; Thủy chung</span>
-              <span class="lang-en">Purpose: Aristocratic Rank &amp; Fidelity</span>
-            </span>
-            <h4>
-              <span class="lang-vi">Từ Hoàng gia, Samurai đến Phụ nữ kết hôn</span>
-              <span class="lang-en">From Imperial Nobles &amp; Samurai to Married Women</span>
-            </h4>
-            <p class="lang-vi">
-              Khởi nguồn từ thời Heian (thế kỷ VIII–XII), ban đầu <strong>chỉ giới quý tộc hoàng gia và võ sĩ Samurai</strong> mới được nhuộm răng đen (bằng nước sắt <em>Kanemizu</em> &amp; bột <em>Fushi</em>) để thể hiện quyền quý và lòng trung thành “không đổi màu”. Sang thời Edo, tục này trở thành dấu hiệu của phụ nữ đã lập gia đình và các Geisha.
-            </p>
-            <p class="lang-en">
-              Originating in the Heian period (8th–12th c.), tooth blackening was initially <strong>exclusive to Imperial aristocrats and Samurai</strong> (using <em>Kanemizu</em> iron &amp; <em>Fushi</em> gallnut) to signify nobility and unwavering loyalty. By the Edo era, it marked married women and Geisha.
-            </p>
-          </div>
-
-          <!-- Vân Nam, Lào, Thái, Người Lự -->
-          <div class="asia-floating-item">
-            <span class="index-num">NAM TRUNG QUỐC • LÀO • THÁI • NGƯỜI LỰ</span>
-            <div class="organic-photo tilt-right">
-              <img loading="lazy" decoding="async" src="assets/real-dan-toc-lu.jpg" alt="Phụ nữ dân tộc Lự với hàm răng đen" />
-            </div>
-            <span class="asia-purpose-tag">
-              <span class="lang-vi">Mục đích: Nghi lễ Trưởng thành &amp; Hẹn hò</span>
-              <span class="lang-en">Purpose: Coming-of-Age &amp; Courtship Rite</span>
-            </span>
-            <h4>
-              <span class="lang-vi">Dấu mốc thành đinh &amp; Thuốc nam giữ răng</span>
-              <span class="lang-en">Adulthood Milestone &amp; Herbal Protection</span>
-            </h4>
-            <p class="lang-vi">
-              Với các tộc người Bách Việt cổ, người Lự, người Thái ở Vân Nam và Tây Bắc, thiếu nữ 13–15 tuổi phải nhuộm răng đen bằng <strong>nhựa cánh kiến rừng</strong> hoặc <strong>mồ hóng nhựa cành ổi, tre tươi đốt</strong> thì mới được coi là trưởng thành, đủ tư cách tìm bạn trăm năm và tránh sâu răng nơi rừng ẩm.
-            </p>
-            <p class="lang-en">
-              Among ancient Baiyue groups, the Lu, and Tai peoples, girls aged 13–15 blackened their teeth with <strong>forest sticklac</strong> or <strong>burnt bamboo/guava tar</strong> as a mandatory rite of passage before courtship and as herbal protection against humid jungle decay.
-            </p>
-          </div>
-
-          <!-- Đông Nam Á Hải Đảo -->
-          <div class="asia-floating-item">
-            <span class="index-num">MALAYSIA • INDONESIA • PHILIPPINES</span>
-            <div class="organic-photo tape-top-right tilt-left">
-              <img loading="lazy" decoding="async" src="assets/hist-betel-plate.jpg" alt="Trầu cau và vôi" />
-            </div>
-            <span class="asia-purpose-tag">
-              <span class="lang-vi">Mục đích: Phân biệt Con người Văn minh</span>
-              <span class="lang-en">Purpose: Mark of Civilized Humanity</span>
-            </span>
-            <h4>
-              <span class="lang-vi">Khẳng định phẩm giá con người trước tự nhiên</span>
-              <span class="lang-en">Separating Humans from Wild Beasts</span>
-            </h4>
-            <p class="lang-vi">
-              Cư dân hải đảo xưa quan niệm chỉ có thú hoang hay ma quỷ mới để lộ hàm răng trắng nhởn. Vì thế, việc mài và nhuộm đen răng bằng <strong>nhựa gáo dừa đốt, khoáng sắt và trầu cau</strong> là nghi thức thiêng liêng khẳng định vẻ đẹp văn minh và vị thế xã hội trong bộ tộc.
-            </p>
-            <p class="lang-en">
-              Island communities traditionally believed only wild animals and spirits bared raw white teeth. Coating teeth with <strong>burnt coconut shell resin, iron clay, and betel</strong> was a sacred rite affirming human civilization and tribal status.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <svg class="red-thread-divider" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,20 C240,65 480,-15 740,35 C880,60 940,10 1000,25" />
-    </svg>
-
-    <!-- ==================== PHẦN 04: ARTWORK VITRINE (HÌNH 5 & 6: BỐ CỤC THẲNG THỚM KIỂU GALLERY) ==================== -->
-    <section class="sec-artwork-vitrine">
-      <span class="index-num">(04)</span>
-      <h2 class="vitrine-top-title">
-        <span class="lang-vi">ARTWORK • RĂNG ĐEN MÔI ĐỎ</span>
-        <span class="lang-en">ARTWORK • BLACK TEETH, CRIMSON LIPS</span>
-      </h2>
-
-      <!-- Hàng trên (Giống hệt Hình 6): Trái ngang + Giữa dọc + Phải chữ & Quote lớn -->
-      <div class="vitrine-upper-grid">
-        <div class="vitrine-straight-card">
-          <img loading="lazy" decoding="async" src="assets/artwork-main.png" alt="Key Visual Răng Đen Môi Đỏ" />
-          <p class="vitrine-micro-caption">
-            <span class="lang-vi">Key Visual — Cuộc gặp gỡ thị giác giữa nho sĩ xưa và cô gái hiện đại trên nền gạch bông cổ.</span>
-            <span class="lang-en">Key Visual — A visual encounter between a traditional scholar and a modern girl against vintage tiles.</span>
-          </p>
-        </div>
-
-        <div class="vitrine-straight-card">
-          <img loading="lazy" decoding="async" src="assets/artwork-fan.png" alt="Handfan Artwork" />
-          <p class="vitrine-micro-caption">
-            <span class="lang-vi">Ấn phẩm Quạt Xếp Cầm Tay (Handfan) phối dây chuỗi hạt đen huyền.</span>
-            <span class="lang-en">Folding Handfan edition paired with glossy jet-black bead tassels.</span>
-          </p>
-        </div>
-
-        <div class="vitrine-quote-col">
-          <p class="lang-vi">
-            Lấy cảm hứng từ chuẩn mực thẩm mỹ “răng đen hạt huyền” đã dần ngủ quên, bộ Artwork tái hiện nét duyên truyền thống bằng ngôn ngữ minh họa đương đại:
-          </p>
-          <p class="lang-en">
-            Inspired by the bygone “jet-black teeth” beauty standard, the Artwork collection reimagines folk grace through contemporary illustration:
-          </p>
-          <div class="vitrine-display-quote">
-            <span class="lang-vi">«NĂM QUAN MUA LẤY MIỆNG CƯỜI, MƯỜI QUAN CHẲNG TIẾC, TIẾC NGƯỜI RĂNG ĐEN.»</span>
-            <span class="lang-en">«FIVE COINS TO BUY A SMILE, TEN COINS SPARED FOR BLACKENED TEETH.»</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hàng dưới: Thông số tác phẩm gọn gàng (Đã bỏ hình cái hộp) -->
-      <div class="vitrine-lower-specs">
-        <div class="specs-brand-col">
-          <img loading="lazy" decoding="async" src="assets/crm-02.png" alt="Biểu tượng Răng Đen Môi Đỏ" class="specs-ornament-Sticker" />
-          <h3 class="specs-heading">
-            <span class="lang-vi">THÔNG TIN TÁC PHẨM</span>
-            <span class="lang-en">SPECIFICATIONS</span>
-          </h3>
-        </div>
-
-        <dl class="specs-two-col">
-          <div class="spec-block">
-            <dt>
-              <span class="lang-vi">Tác giả / Artist</span>
-              <span class="lang-en">Artist / Studio</span>
-            </dt>
-            <dd>@nene.neth</dd>
-          </div>
-
-          <div class="spec-block">
-            <dt>
-              <span class="lang-vi">Ngôn ngữ thị giác</span>
-              <span class="lang-en">Visual Style</span>
-            </dt>
-            <dd>
-              <span class="lang-vi">Giao thoa Dân gian Việt Nam &amp; Pop-Art Đương đại</span>
-              <span class="lang-en">Vietnamese Folk Aesthetics &amp; Contemporary Pop-Art</span>
-            </dd>
-          </div>
-
-          <div class="spec-block">
-            <dt>
-              <span class="lang-vi">Hạng mục</span>
-              <span class="lang-en">Deliverables</span>
-            </dt>
-            <dd>Key Visual, Handfan, Sticker Set</dd>
-          </div>
-
-          <div class="spec-block">
-            <dt>
-              <span class="lang-vi">Chất liệu chủ đạo</span>
-              <span class="lang-en">Key Motifs</span>
-            </dt>
-            <dd>
-              <span class="lang-vi">Gạch bông xanh, chuỗi hạt răng đen, ca dao cổ</span>
-              <span class="lang-en">Vintage teal tiles, tooth-bead necklaces, folk verse</span>
-            </dd>
-          </div>
-        </dl>
-
-        <div class="specs-pills-row">
-          <span class="spec-pill-dark">RĂNG ĐEN MÔI ĐỎ</span>
-          <span class="spec-pill-outline">HANDFAN EDITION</span>
-        </div>
-      </div>
-    </section>
-
-    <svg class="red-thread-divider" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,30 C280,-10 520,60 780,20 C900,0 960,40 1000,25" />
-    </svg>
-
-    <!-- ==================== PHẦN 05: KHI ĐEN VÀ TRẮNG ĐỔI NGÔI ==================== -->
-    <section class="sec-closing-cycle">
-      <div class="clothesline-header">
-        <span class="index-num">(05)</span>
-        <h2 class="editorial-heading">
-          <span class="lang-vi"><span class="cursive-cap">K</span>hi Đen và Trắng <em>đổi ngôi</em></span>
-          <span class="lang-en"><span class="cursive-cap">W</span>hen Black and White <em>trade places</em></span>
-        </h2>
-      </div>
-
-      <!-- Tranh “Phụ nữ trước kia và bây giờ” gọn gàng + Câu chuyện thập niên 1930 -->
-      <div class="transition-1930s-grid">
-        <div class="transition-single-illus">
-          <img loading="lazy" decoding="async" src="assets/illus-phu-nu-doi-moi.jpg" alt="Cô phụ nữ trước kia và cô phụ nữ bây giờ sau khi đổi mới" class="ink-blend" />
-        </div>
-
-        <div class="transition-story-col">
-          <p class="lang-vi">
-            Bước sang thập niên 1930 — thời kỳ của báo <em>Phong Hóa, Ngày Nay</em> và phong trào Âu hóa — hình mẫu <strong>“tố nữ tân thời”</strong> với tà áo dài Lemur, mái tóc uốn và kem phấn phương Tây bắt đầu làm lung lay chuẩn mực nghìn năm.
-          </p>
-          <p class="lang-en">
-            Entering the 1930s—the era of <em>Phong Hoa</em> magazine and Western modernization—the image of the <strong>“modern girl”</strong> in tailored Lemur tunics, permed hair, and Western cosmetics began shaking a thousand-year-old standard.
-          </p>
-
-          <p class="lang-vi">
-            Từ thành thị đến thôn quê, các cô gái trẻ dần ngại ngùng với hàm răng đen của bà, của mẹ và rủ nhau đi “cạo răng trắng”. Một cuộc đổi ngôi ngoạn mục diễn ra: thứ từng bị chê là <em>“trắng nhởn”</em> bỗng hóa chuẩn mực mới, còn sắc đen huyền kiêu hãnh lùi dần vào miền ký ức.
-          </p>
-          <p class="lang-en">
-            Young urban women began scraping off black lacquer in favor of white teeth. A dramatic reversal unfolded: what was once mocked as stark white became the new ideal, while proud jet-black enamel quietly receded into memory.
-          </p>
-
-          <div class="tokalon-inline-wrap">
-            <img loading="lazy" decoding="async" src="assets/illus-tokalon-1934.jpg" alt="Quảng cáo phụ nữ tân thời 1934" class="ink-blend" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Dải 4 Sticker tiến trình nụ cười kèm mô tả ngắn -->
-      <div class="floating-stickers-timeline">
-        <div class="sticker-node">
-          <img loading="lazy" decoding="async" src="assets/crm-02.png" alt="Răng đen hạt huyền" />
-          <span>Xưa / Past</span>
-          <h4>
-            <span class="lang-vi">Răng Đen Hạt Huyền</span>
-            <span class="lang-en">Jet-Black Teeth</span>
-          </h4>
-          <p class="lang-vi">Mười quan chẳng tiếc — biểu tượng của nét duyên đằm thắm Việt xưa.</p>
-          <p class="lang-en">The timeless emblem of traditional Vietnamese grace.</p>
-        </div>
-
-        <div class="sticker-node">
-          <img loading="lazy" decoding="async" src="assets/crm-07.png" alt="Tẩy trắng răng" />
-          <span>1930s – Nay / Shift</span>
-          <h4>
-            <span class="lang-vi">Tẩy Trắng Tinh Tươm</span>
-            <span class="lang-en">Bleached &amp; Polished</span>
-          </h4>
-          <p class="lang-vi">Khi vết ố bị xem là khuyết điểm và kem đánh răng trắng sáng lên ngôi.</p>
-          <p class="lang-en">When stains became flaws and whitening toothpaste took over.</p>
-        </div>
-
-        <div class="sticker-node">
-          <img loading="lazy" decoding="async" src="assets/crm-03.png" alt="Răng trắng sứ" />
-          <span>Hiện đại / Present</span>
-          <h4>
-            <span class="lang-vi">Chuẩn Răng Trắng Sứ</span>
-            <span class="lang-en">Porcelain Smile</span>
-          </h4>
-          <p class="lang-vi">Hàm răng trắng đều tăm tắp trở thành “vũ khí” tự tin của thời đại mới.</p>
-          <p class="lang-en">Uniformly radiant white teeth as the modern badge of confidence.</p>
-        </div>
-
-        <div class="sticker-node">
-          <img loading="lazy" decoding="async" src="assets/crm-04.png" alt="Mắc cài và đính đá" />
-          <span>Gen Z / Trend</span>
-          <h4>
-            <span class="lang-vi">Mắc Cài &amp; Đính Đá</span>
-            <span class="lang-en">Braces &amp; Tooth Gems</span>
-          </h4>
-          <p class="lang-vi">Giới trẻ lại thích gắn đá, đeo grillz, mắc cài màu — vòng lặp “độ răng” đang quay lại?</p>
-          <p class="lang-en">With tooth gems, grillz, and colorful braces—is tooth adornment coming full circle?</p>
-        </div>
-      </div>
-
-      <!-- Câu kết chữ bình thường, mạch lạc, lắng đọng -->
-      <div class="closing-reflection-wrap">
-        <p class="closing-text-normal lang-vi">
-          Bây giờ, những người bà với hàm răng đen bóng ấy đã không còn nhiều, những nếp văn hóa cũ dần lùi vào ký ức. Thế hệ sau không còn nhuộm răng, cũng ít ai còn giữ thói quen ăn trầu. Bởi thời thế thay đổi, quan niệm về cái đẹp cũng khác đi.<br /><br />
-          Đã từng có một thời răng đen mới là đẹp, còn ngày nay chúng ta chỉ có thể tự tin khi hàm răng đã trắng sáng… Trắng và đen đã thay thế vị trí của nhau, và chuẩn mực cái đẹp sẽ luôn xoay vòng. Bạn có suy nghĩ gì về điều này?
-        </p>
-        <p class="closing-text-normal lang-en">
-          Today, grandmothers with those gleaming black teeth are few and far between, as old cultural traditions gently recede into memory. Younger generations no longer dye their teeth, and few keep the habit of chewing betel. Because as times change, perceptions of beauty change as well.<br /><br />
-          There was once a time when only blackened teeth were considered beautiful, whereas today we can only feel confident when our teeth are gleaming white… Black and white have traded places, and beauty standards will forever come full circle. What are your thoughts on this?
-        </p>
-      </div>
-
-      <!-- ==================== HỘP FEEDBACK & FOLLOW NÈ NE (2 CỘT KẾ BÊN) ==================== -->
-      <div class="nene-connect-grid">
-        <!-- Cột 1: Hộp gửi cảm nghĩ & feedback về nene289.net@gmail.com -->
-        <div class="nene-connect-card">
-          <h4 class="nene-card-title">
-            <span class="lang-vi">Gửi lời nhắn cho Nè Ne 💌</span>
-            <span class="lang-en">Share Your Thoughts 💌</span>
-          </h4>
-          <p class="nene-card-desc">
-            <span class="lang-vi">Bạn thấy thế nào về dự án này của <strong>Nè Ne</strong>, cho mình thêm cảm nghĩ và feedback nha:</span>
-            <span class="lang-en">What do you think about this project by <strong>Nè Ne</strong>? Share your thoughts and feedback with us:</span>
-          </p>
-          <form id="nene-feedback-form" class="nene-feedback-form" action="https://formsubmit.co/nene289.net@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="[Răng Đen Môi Đỏ] Feedback mới từ độc giả!" />
-            <input type="hidden" name="_captcha" value="false" />
-            <textarea
-              id="nene-feedback-input"
-              name="feedback"
-              rows="3"
-              required
-              placeholder="Viết đôi dòng cảm nghĩ của bạn vào đây nha..."
-            ></textarea>
-            <button type="submit" id="nene-feedback-btn" class="nene-btn nene-btn-submit">
-              <span class="lang-vi">Gửi đi ✦</span>
-              <span class="lang-en">Send Feedback ✦</span>
-            </button>
-            <p id="nene-feedback-status" class="nene-feedback-status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <!-- Cột 2 (Kế bên): Follow Instagram @nene.neth -->
-        <div class="nene-connect-card nene-follow-card">
-          <img loading="lazy" decoding="async" src="assets/crm-02.png" alt="Nè Ne Sticker" width="44" height="39" style="height: 44px; width: auto; max-width: 48px;" class="nene-mini-sticker" />
-          <h4 class="nene-card-title">
-            <span class="lang-vi">Đồng hành cùng Nè Ne ✨</span>
-            <span class="lang-en">Stay Tuned with Nè Ne ✨</span>
-          </h4>
-          <p class="nene-card-desc">
-            <span class="lang-vi">Nếu bạn thấy hứng thú với dự án nhỏ này của <strong>Nè Ne</strong> và cũng mong chờ xem những dự án sắp tới: follow Nè Ne nha!</span>
-            <span class="lang-en">If you enjoyed this little project by <strong>Nè Ne</strong> and look forward to upcoming artworks: follow Nè Ne!</span>
-          </p>
-          <a
-            href="https://www.instagram.com/nene.neth/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nene-btn nene-btn-insta"
-          >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            <span>Follow @nene.neth</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CHÂN TRANG (GHI NGUỒN) ==================== -->
-    <footer class="editorial-footer">
-      <div>
-        <strong class="lang-vi">CHUYÊN SAN NGHỆ THUẬT “RĂNG ĐEN MÔI ĐỎ”</strong>
-        <strong class="lang-en">“BLACK TEETH, CRIMSON LIPS” ART GAZETTE</strong><br />
-        <span class="lang-vi">Dự án giới thiệu Artwork lấy cảm hứng từ quan niệm thẩm mỹ dân gian Việt Nam.</span>
-        <span class="lang-en">An editorial web showcase introducing Artwork inspired by traditional Vietnamese aesthetics.</span>
-      </div>
-      <div>
-        <strong class="lang-vi">NGUỒN TƯ LIỆU &amp; HÌNH ẢNH:</strong>
-        <strong class="lang-en">SOURCES &amp; ARCHIVES:</strong><br />
-        • Artwork &amp; Stickers: <strong>@nene.neth</strong> (<em>Răng Đen Môi Đỏ</em>)<br />
-        • <span class="lang-vi">Nghiên cứu khoa học: PGS.TS Phan Hải Linh, <em>Tạp chí Khoa học ĐHQGHN (2010)</em></span>
-          <span class="lang-en">Academic Research: Assoc. Prof. Phan Hai Linh, <em>VNU Journal of Science (2010)</em></span><br />
-        • <span class="lang-vi">Tư liệu &amp; Minh họa: Báo Phong Hóa (1934), Thư viện Quốc gia VN, Xưa &amp; Nay, Hirata Folk Art Museum</span>
-          <span class="lang-en">Archives &amp; Illustrations: Phong Hoa (1934), National Library of Vietnam, Xua &amp; Nay, Hirata Museum</span>
-      </div>
+      <button type="button" id="btn-next" class="nav-btn nav-btn-next">
+        <span class="lang-vi">LẬT SAU</span>
+        <span class="lang-en">NEXT PAGE</span>
+        <span class="nav-arrow">→</span>
+      </button>
     </footer>
 
-  </main>
+  </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
